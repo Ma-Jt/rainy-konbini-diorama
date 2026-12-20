@@ -32,3 +32,5 @@
 [离线单文件网页](雨夜便利店街角.html)内嵌 Three.js r160、三渲二自定义着色与轮廓线管线、实时平面镜面水洼反射、程序化日式贴图与霓虹辉光后处理；仓库同时保留模块化源码 [index.html](index.html)、[src/](src/)、[vendor/](vendor/)、[build_standalone.py](build_standalone.py) 与本地启动脚本 [启动.command](启动.command)。
 
 在项目根目录执行 `python3 build_standalone.py` 可重新构建 `雨夜便利店街角.html` 与 GitHub Pages 发布的 `docs/index.html`。可比较同系列微缩/建筑 3D 场景[《松溪山居》](https://github.com/Ma-Jt/pinebrook-forest-cottage)、[《夕凪坂》](https://github.com/Ma-Jt/yunagizaka)与[《瓶中沧海》](https://github.com/Ma-Jt/ocean-in-a-bottle)。
+
+制作模型　`Gemini 4 Neon`
