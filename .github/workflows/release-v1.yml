@@ -1,0 +1,42 @@
+name: Publish v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Ma-Jt/rainy-konbini-diorama' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the finished file and publish the first stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'v1.0.0 already exists. Leaving it intact.'
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 -H 'Accept: application/vnd.github.raw+json' -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/docs/index.html?ref=$GITHUB_SHA" > 'Rainy-Konbini-Diorama.html'
+          echo '0d90bc9ccfc60516ec6380491c307b1a20571437a8a99ef9c4abcda9a13e558d  Rainy-Konbini-Diorama.html' | sha256sum --check
+          cat > notes.md <<'NOTES'
+          **[Rainy-Konbini-Diorama.html](https://github.com/Ma-Jt/rainy-konbini-diorama/releases/download/v1.0.0/Rainy-Konbini-Diorama.html)**（1.40 MiB）
+
+          双击文件，在支持 WebGL 2 的浏览器中离线观赏，全程无任何 UI 界面元素。
+
+          三渲二日式雨夜便利店街角微缩三维模型，构建于完整正方形底座之上，支持自由拖拽、旋转、缩放，内置实时积水倒影、雨幕滴水与霓虹辉光。
+
+          [在线观看](https://ma-jt.github.io/rainy-konbini-diorama/)　·　[图文介绍](https://github.com/Ma-Jt/rainy-konbini-diorama#readme)
+
+          <details><summary>SHA-256</summary>
+
+          `0d90bc9ccfc60516ec6380491c307b1a20571437a8a99ef9c4abcda9a13e558d`
+
+          </details>
+          NOTES
+          gh release create v1.0.0 'Rainy-Konbini-Diorama.html' --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '雨夜便利店街角 · v1.0.0' --notes-file notes.md
